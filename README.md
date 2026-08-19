@@ -1,22 +1,33 @@
 # Melete
 
-Agent skills, named for Melete — the Boeotian muse of practice. Skills are practiced.
+My personal agent-skills config, named for Melete, the Boeotian muse of practice. Skills are practiced.
 
-These are working skills for coding agents (Claude Code, Codex CLI, and anything else that reads `SKILL.md` files). Each lives in `skills/<name>/SKILL.md` with YAML frontmatter whose `description` doubles as the auto-trigger.
+This is the working set I run across Claude Code and Codex CLI. A lot of it is copied or adapted from other devs and creators; credit and sources below. Treat the repo as a config mirror you can raid, not a curated product.
 
-## Skills
+Each skill lives in `skills/<name>/SKILL.md` with YAML frontmatter whose `description` doubles as the auto-trigger.
 
-| Skill | What it does |
-| --- | --- |
-| [`babysit-pr`](skills/babysit-pr/SKILL.md) | Owns a pull request until CI is green and review threads are cleared — autonomous fix/push/resolve loop with explicit stop conditions. |
-| [`file-pr`](skills/file-pr/SKILL.md) | Commits, pushes, and opens one ready-for-review PR with an outcome-focused title and description; one-shot authorization semantics. |
-| [`clean-stale`](skills/clean-stale/SKILL.md) | Inventory-first deletion of stale worktrees, clones, build artifacts, and dead branches, with verified-safe classes and a freed-space report. Encodes the stale-remote-refs and worktree-ownership gotchas that make naive cleanup lose work. |
-| [`cavetail`](skills/cavetail/SKILL.md) | Terse-prose + minimal-code mode: Caveman communication rules combined with [Ponytail](https://github.com/DietrichGebert/ponytail) (MIT) at selectable intensity. |
-| [`effect-ts-practices`](skills/effect-ts-practices/SKILL.md) | Effect-first TypeScript defaults: errors, services, Layers, runtime schemas, logging, tests, Effect Atom. |
+## Original skills
+
+Written for my own workflow, generalized for reuse:
+
+- `babysit-pr` owns a pull request until CI is green and review threads are cleared: an autonomous fix, push, and resolve loop with explicit stop conditions.
+- `file-pr` commits, pushes, and opens one ready-for-review PR with an outcome-focused description, under one-shot authorization semantics.
+- `clean-stale` deletes stale worktrees, clones, artifacts, and dead branches with an inventory-first protocol. It encodes the stale-remote-refs and worktree-ownership gotchas that make naive cleanup lose work.
+- `cavetail` combines terse Caveman prose with [Ponytail](https://github.com/DietrichGebert/ponytail)'s minimal-code discipline at selectable intensity.
+- `effect-ts-practices` sets Effect-first TypeScript defaults: errors, services, Layers, runtime schemas, logging, tests, Effect Atom.
+- `sub-agents`, `meeting-update`, `diagnose`, `grill-me`, `grill-with-docs`, `improve-codebase-architecture`, `write-a-skill`, `zoom-out`, `to-issues`, `to-prd`, `triage`, `copywriting`, `social-writer`, `post-writer-sms`, `notion-cli`, `codex-imagen`, `find-skills`, `setup-matt-pocock-skills`.
+
+## Copied and adapted from others
+
+Vendored because I use them daily. Copyright stays with their authors; see each upstream for licensing.
+
+- From [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack/skills): `unslop`, `no-comments`, `reflect`, `recall`, `blast-radius`, `why`, `architect`, `automate-me`, `create-verification-skill`, `tdd`, `principle-build-the-lever`, `principle-encode-lessons-in-structure`, `principle-guard-the-context-window`, `principle-prove-it-works`. Vendored at commit `195d935`, activation adjusted for auto-routing.
+- From [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (MIT): the Ponytail rules inside `cavetail`.
+- The `threejs-*` set and `caveman` came from community skill packs; if you recognize your work here and want different attribution or removal, open an issue.
 
 ## Install
 
-Symlink into every harness you use — a skill that resolves in only one harness is an installation bug:
+Symlink into every harness you use. A skill that resolves in only one harness is an installation bug:
 
 ```sh
 git clone https://github.com/Marve10s/melete
@@ -29,16 +40,9 @@ done
 ## Design notes
 
 - Descriptions are written to auto-route on natural phrasing, hedged forms included ("I think we might file a PR"). If you find yourself invoking a skill by name, its description needs work, not your habits.
-- When a skill wraps another skill or an upstream source, the source text is vendored verbatim with attribution — paraphrase silently drops the constraints that made the original work.
-- Skill documents are code: every command, path, and behavioral claim gets verified against a real environment before it ships.
-
-## Upstream skills worth installing alongside
-
-Not republished here because they are not mine to relicense:
-
-- [cursor/plugins → pstack](https://github.com/cursor/plugins/tree/main/pstack/skills) — `unslop`, `reflect`, `recall`, `blast-radius`, `why`, `architect`, the `principle-*` set, and more.
-- [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) — the lazy-senior-developer code discipline `cavetail` builds on.
+- When a skill wraps another skill or an upstream source, the source text is vendored verbatim with attribution. Paraphrase silently drops the constraints that made the original work.
+- Skill documents are code. Every command, path, and behavioral claim gets verified against a real environment before it ships.
 
 ## License
 
-MIT for everything original here. `cavetail` incorporates Ponytail (MIT, © Dietrich Gebert) with attribution.
+MIT for my original content. Vendored skills remain the property of their authors under their own licenses, as noted above.
