@@ -1,0 +1,6 @@
+interface:
+  display_name: "Cavetail"
+  short_description: "Toggle Caveman and Ponytail per thread"
+  default_prompt: "Use $cavetail to toggle Caveman plus Ponytail mode for this task."
+policy:
+  allow_implicit_invocation: false
