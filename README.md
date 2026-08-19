@@ -15,6 +15,7 @@ Written for my own workflow, generalized for reuse:
 - `clean-stale` deletes stale worktrees, clones, artifacts, and dead branches with an inventory-first protocol. It encodes the stale-remote-refs and worktree-ownership gotchas that make naive cleanup lose work.
 - `cavetail` combines terse Caveman prose with [Ponytail](https://github.com/DietrichGebert/ponytail)'s minimal-code discipline at selectable intensity.
 - `effect-ts-practices` sets Effect-first TypeScript defaults: errors, services, Layers, runtime schemas, logging, tests, Effect Atom.
+- `html-reports` makes agents deliver reports, plans, and audits as rich single-file HTML with export buttons, distilled from Thariq Shihipar's [post on HTML artifacts](https://claude.com/blog/using-claude-code-the-unreasonable-effectiveness-of-html).
 - `sub-agents`, `meeting-update`, `diagnose`, `grill-me`, `grill-with-docs`, `improve-codebase-architecture`, `write-a-skill`, `zoom-out`, `to-issues`, `to-prd`, `triage`, `copywriting`, `social-writer`, `post-writer-sms`, `notion-cli`, `codex-imagen`, `find-skills`, `setup-matt-pocock-skills`.
 
 ## Copied and adapted from others
